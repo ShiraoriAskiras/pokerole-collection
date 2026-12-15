@@ -1,0 +1,72 @@
+<header class="pdx-header">
+  <div class="pdx-progress">
+    <span class="pdx-progress-text">{{progressText}}</span>
+    <span class="pdx-caught-count"><img src="{{ballIcon}}" alt=""> {{caughtText}}</span>
+    <div class="pdx-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{percent}}">
+      <div class="pdx-bar-fill" style="width: {{percent}}%"></div>
+    </div>
+  </div>
+
+  {{#if showScopeSwitch}}
+  <div class="pdx-scopes">
+    <button type="button" data-action="setScope" data-scope="personal" class="{{#if isPersonal}}active{{/if}}">
+      <i class="fa-solid fa-user"></i> {{localize "POKEDEX.App.Scope.Personal"}}
+    </button>
+    <button type="button" data-action="setScope" data-scope="shared" class="{{#if isShared}}active{{/if}}">
+      <i class="fa-solid fa-users"></i> {{localize "POKEDEX.App.Scope.Shared"}}
+    </button>
+  </div>
+  {{else}}
+  <span class="pdx-scope-label">{{scopeLabel}}</span>
+  {{/if}}
+
+  {{#if isGM}}
+  <label class="pdx-region pdx-viewuser">
+    <span class="pdx-region-label">{{localize "POKEDEX.View.Player"}}</span>
+    <select name="viewUser">
+      {{#each userOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+  </label>
+  {{/if}}
+
+  <label class="pdx-region">
+    <span class="pdx-region-label">{{localize "POKEDEX.Region.Label"}}</span>
+    <select name="region">
+      {{#each regionOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+  </label>
+
+  <label class="pdx-region pdx-typefilter">
+    <span class="pdx-region-label">{{localize "POKEDEX.TypeFilter.Label"}}</span>
+    <select name="type">
+      {{#each typeOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+  </label>
+
+  <label class="pdx-region pdx-sort">
+    <span class="pdx-region-label">{{localize "POKEDEX.Sort.Label"}}</span>
+    <select name="sort">
+      {{#each sortOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+  </label>
+
+  <div class="pdx-tools">
+    <input type="search" name="search" value="{{search}}" placeholder="{{localize 'POKEDEX.App.Search'}}" autocomplete="off">
+    <label class="pdx-check">
+      <input type="checkbox" name="onlyKnown" {{checked onlyKnown}}>
+      {{localize "POKEDEX.App.OnlyKnown"}}
+    </label>
+    <label class="pdx-check">
+      <input type="checkbox" name="onlyCaught" {{checked onlyCaught}}>
+      {{localize "POKEDEX.App.OnlyCaught"}}
+    </label>
+    <button type="button" class="pdx-scan" data-action="scan">
+      <i class="fa-solid fa-magnifying-glass"></i> {{localize "POKEDEX.App.Scan"}}
+    </button>
+    <span class="pdx-transfer">
+      <button type="button" class="pdx-icon-btn" data-action="exportData" title="{{localize 'POKEDEX.Transfer.ExportTip'}}" aria-label="{{localize 'POKEDEX.Transfer.ExportTip'}}"><i class="fa-solid fa-file-export"></i></button>
+      {{#if canReset}}<button type="button" class="pdx-icon-btn pdx-reset" data-action="resetAll" title="{{localize 'POKEDEX.Reset.Tip'}}" aria-label="{{localize 'POKEDEX.Reset.Tip'}}"><i class="fa-solid fa-trash-can"></i></button>{{/if}}
+      <button type="button" class="pdx-icon-btn" data-action="importData" title="{{localize 'POKEDEX.Transfer.ImportTip'}}" aria-label="{{localize 'POKEDEX.Transfer.ImportTip'}}"><i class="fa-solid fa-file-import"></i></button>
+    </span>
+  </div>
+</header>

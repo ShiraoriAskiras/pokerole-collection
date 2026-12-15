@@ -1,0 +1,53 @@
+<div class="pdx-custom">
+  <section class="pdx-custom-section">
+    <h3><i class="fa-solid fa-book-atlas"></i> {{localize "POKEDEX.Custom.PacksTitle"}}</h3>
+    <p class="notes">{{localize "POKEDEX.Custom.PacksHint"}}</p>
+    {{#if hasPacks}}
+    <ul class="pdx-custom-packs">
+      {{#each packs}}
+      <li>
+        <label>
+          <input type="checkbox" name="pack" value="{{id}}" {{#if checked}}checked{{/if}}>
+          <span class="pdx-custom-pack-title">{{title}}</span>
+          <code>{{id}}</code>
+          {{#if missing}}<em class="pdx-custom-missing">{{localize "POKEDEX.Custom.Missing"}}</em>{{/if}}
+        </label>
+      </li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="pdx-hint">{{localize "POKEDEX.Custom.NoPacks"}}</p>
+    {{/if}}
+  </section>
+
+  <section class="pdx-custom-section">
+    <h3><i class="fa-solid fa-map-location-dot"></i> {{localize "POKEDEX.Custom.RegionsTitle"}}</h3>
+    <p class="notes">{{localize "POKEDEX.Custom.RegionsHint"}}</p>
+    {{#if hasRegions}}
+    <div class="pdx-custom-rows">
+      <div class="pdx-custom-head">
+        <span>{{localize "POKEDEX.Custom.RegionName"}}</span>
+        <span>{{localize "POKEDEX.Custom.RegionFrom"}}</span>
+        <span>{{localize "POKEDEX.Custom.RegionTo"}}</span>
+        <span></span>
+      </div>
+      {{#each regions}}
+      <div class="pdx-custom-row" data-id="{{id}}">
+        <input type="text" data-field="name" value="{{name}}" maxlength="50" placeholder="{{localize 'POKEDEX.Custom.RegionNamePlaceholder'}}">
+        <input type="number" data-field="from" value="{{from}}" min="1" step="1">
+        <input type="number" data-field="to" value="{{to}}" min="1" step="1">
+        <button type="button" class="pdx-icon-btn" data-action="removeRegion" data-index="{{index}}" title="{{localize 'POKEDEX.Custom.RemoveRegion'}}" aria-label="{{localize 'POKEDEX.Custom.RemoveRegion'}}"><i class="fa-solid fa-trash"></i></button>
+      </div>
+      {{/each}}
+    </div>
+    {{else}}
+    <p class="pdx-hint">{{localize "POKEDEX.Custom.NoRegions"}}</p>
+    {{/if}}
+    <button type="button" class="pdx-custom-add" data-action="addRegion"><i class="fa-solid fa-plus"></i> {{localize "POKEDEX.Custom.AddRegion"}}</button>
+  </section>
+
+  <footer class="form-footer">
+    <button type="submit"><i class="fa-solid fa-floppy-disk"></i> {{localize "POKEDEX.Custom.Save"}}</button>
+    <button type="button" data-action="close"><i class="fa-solid fa-xmark"></i> {{localize "POKEDEX.Custom.Cancel"}}</button>
+  </footer>
+</div>

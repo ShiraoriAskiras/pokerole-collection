@@ -1,0 +1,18 @@
+<div class="pdx-scanner-body">
+  {{#if hasTargets}}
+  <ul class="pdx-targets">
+    {{#each targets}}
+    <li><img src="{{img}}" alt="" onerror="this.style.visibility='hidden'"><span>{{name}}</span></li>
+    {{/each}}
+  </ul>
+  {{else}}
+  <p class="pdx-hint">{{localize "POKEDEX.Scanner.Hint"}}</p>
+  {{/if}}
+
+  <button type="button" class="pdx-scan-btn" data-action="scan" {{#unless hasTargets}}disabled{{/unless}}>
+    <i class="fa-solid fa-magnifying-glass"></i> {{localize "POKEDEX.App.Scan"}}
+  </button>
+  <button type="button" class="pdx-open-btn" data-action="openPokedex">
+    <i class="fa-solid fa-book-open"></i> {{localize "POKEDEX.Scanner.Open"}}
+  </button>
+</div>

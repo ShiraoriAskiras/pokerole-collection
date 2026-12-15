@@ -1,0 +1,50 @@
+<div class="pokerole-catch pkc-dialog">
+  <div class="pkc-dialog-head">
+    <img class="pkc-ball-img" src="" alt="">
+    <div>
+      <div class="form-group">
+        <label>{{localize "POKECATCH.Dialog.Trainer"}}</label>
+        <select name="trainer">{{#each trainers}}<option value="{{id}}">{{name}}</option>{{/each}}</select>
+      </div>
+      <div class="form-group">
+        <label>{{localize "POKECATCH.Dialog.Target"}}</label>
+        <select name="target">{{#each targets}}<option value="{{id}}">{{name}}</option>{{/each}}</select>
+      </div>
+    </div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "POKECATCH.Dialog.Ball"}}</label>
+    <select name="ball"></select>
+  </div>
+  <fieldset>
+    <legend>{{localize "POKECATCH.Dialog.ThrowLegend"}}</legend>
+    <div class="form-group">
+      <label>{{localize "POKECATCH.Dialog.Attribute"}}</label>
+      <select name="attribute">
+        <option value="dexterity">{{localize "POKEROLE.AttributeDexterity"}}</option>
+        <option value="strength">{{localize "POKEROLE.AttributeStrength"}}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>{{localize "POKECATCH.Dialog.DiceMod"}}</label>
+      <input type="number" name="diceMod" value="0" step="1">
+    </div>
+    <div class="form-group">
+      <label>{{localize "POKECATCH.Dialog.Pain"}}</label>
+      <select name="pain">{{#each painOptions}}<option value="{{key}}" {{#if (eq key ../pain)}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </div>
+    <p class="pkc-preview">{{localize "POKECATCH.Dialog.Pool"}}: <strong class="pkc-pool">0</strong></p>
+  </fieldset>
+  <fieldset>
+    <legend>{{localize "POKECATCH.Dialog.SealLegend"}}</legend>
+    <div class="pkc-dusk" hidden>
+      <label class="checkbox"><input type="checkbox" name="cave"> {{localize "POKECATCH.Dialog.Cave"}}</label>
+      <label class="checkbox"><input type="checkbox" name="night" {{#if night}}checked{{/if}}> {{localize "POKECATCH.Dialog.Night"}}</label>
+    </div>
+    <div class="form-group">
+      <label>{{localize "POKECATCH.Dialog.SealMod"}}</label>
+      <input type="number" name="sealMod" value="0" step="1">
+    </div>
+    <p class="hint">{{localize "POKECATCH.Dialog.SealHint"}}</p>
+  </fieldset>
+</div>

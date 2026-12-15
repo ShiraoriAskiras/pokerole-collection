@@ -1,0 +1,272 @@
+{{#*inline "itemsTab"}}
+<div class="pc-shell pc-items-shell">
+  <aside class="pc-side">
+    {{#if isGM}}
+    <div class="pc-user">
+      <span>{{localize "POKEROLE_PC.PCOf"}}</span>
+      <select class="pc-user-select">
+        {{#each players}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+    {{/if}}
+    <h3 class="pc-col-title">{{localize "POKEROLE_PC.Storage.Storages"}}</h3>
+    <ul class="pc-storage-list">
+      {{#each storages}}
+      <li class="pc-storage {{#if active}}active{{/if}}" data-action="selectStorage" data-storage-id="{{id}}">
+        <i class="fa-solid {{icon}} pc-storage-icon"></i>
+        <div class="pc-storage-text"><strong>{{name}}</strong><span>{{subtitle}}</span></div>
+        <span class="pc-storage-count">{{count}}</span>
+        {{#if editable}}
+        <button type="button" class="pc-storage-edit" data-action="editStorage" data-storage-id="{{id}}" data-tooltip="{{localize "POKEROLE_PC.Storage.EditTitle"}}">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+        {{/if}}
+      </li>
+      {{/each}}
+    </ul>
+    {{#if waitingPersonal}}<p class="pc-hint">{{localize "POKEROLE_PC.Storage.Preparing"}}</p>{{/if}}
+    <button type="button" class="pc-new-storage" data-action="createStorage">
+      <i class="fa-solid fa-plus"></i> {{localize "POKEROLE_PC.Storage.New"}}
+    </button>
+  </aside>
+
+  <section class="pc-main">
+    <header class="pc-store-header"><h2>{{store.name}}</h2></header>
+    <div class="pc-pockets">
+      {{#each pocketChips}}
+      <button type="button" class="pc-pocket {{#if active}}active{{/if}}" data-action="setPocket" data-pocket="{{key}}">{{label}}</button>
+      {{/each}}
+    </div>
+    <div class="pc-store pc-drop-zone" data-zone="store">
+      {{#if store}}
+        {{#each storeItems}}
+        <div class="pc-item pc-item-tile {{#if editable}}editable{{/if}}" draggable="true" data-uuid="{{uuid}}" data-pocket="{{pocket}}" data-search="{{search}}"
+             data-action="openItem" data-tooltip="{{name}} ({{pocketLabel}})">
+          <img src="{{img}}" alt="" draggable="false">
+          <span class="pc-qty">{{qty}}</span>
+          <span class="pc-item-name">{{name}}</span>
+          {{#if editable}}
+          <div class="pc-item-controls">
+            <button type="button" data-action="itemStep" data-step="-1" data-uuid="{{uuid}}" data-tooltip="{{localize "POKEROLE_PC.Storage.Decrease"}}"><i class="fa-solid fa-minus"></i></button>
+            <input class="pc-qty-input" type="number" min="0" step="1" value="{{qty}}" data-uuid="{{uuid}}" draggable="false" aria-label="{{localize "POKEROLE_PC.Storage.Quantity"}}">
+            <button type="button" data-action="itemStep" data-step="1" data-uuid="{{uuid}}" data-tooltip="{{localize "POKEROLE_PC.Storage.Increase"}}"><i class="fa-solid fa-plus"></i></button>
+            <button type="button" class="pc-item-delete" data-action="itemDelete" data-uuid="{{uuid}}" data-tooltip="{{localize "POKEROLE_PC.Storage.DeleteItem"}}"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          {{/if}}
+        </div>
+        {{else}}
+        <p class="pc-zone-empty">{{localize "POKEROLE_PC.Storage.StoreEmpty"}}</p>
+        {{/each}}
+      {{else}}
+      <p class="pc-zone-empty">{{localize "POKEROLE_PC.Storage.NoStore"}}</p>
+      {{/if}}
+    </div>
+    <footer class="pc-box-footer">
+      <span class="pc-item-hint"><i class="fa-solid fa-circle-info"></i> {{localize "POKEROLE_PC.Storage.ShiftHint"}}</span>
+      <label class="pc-search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input class="pc-item-search" type="search" value="{{itemSearch}}" placeholder="{{localize "POKEROLE_PC.Storage.SearchPlaceholder"}}">
+      </label>
+    </footer>
+  </section>
+
+  <aside class="pc-bag-col">
+    <h3 class="pc-col-title">{{localize "POKEROLE_PC.Storage.Bag" name=trainer.name}}</h3>
+    {{#if hasBag}}
+    <ul class="pc-bag pc-drop-zone" data-zone="bag">
+      {{#each bagItems}}
+      <li class="pc-item pc-bag-row {{#if editable}}editable{{/if}}" draggable="true" data-uuid="{{uuid}}" data-pocket="{{pocket}}" data-search="{{search}}"
+          data-action="openItem" data-tooltip="{{pocketLabel}}">
+        <img src="{{img}}" alt="" draggable="false">
+        <span class="pc-bag-name">{{name}}</span>
+        <span class="pc-bag-qty">×{{qty}}</span>
+        {{#if editable}}
+        <div class="pc-item-controls">
+          <button type="button" data-action="itemStep" data-step="-1" data-uuid="{{uuid}}" data-tooltip="{{localize "POKEROLE_PC.Storage.Decrease"}}"><i class="fa-solid fa-minus"></i></button>
+          <input class="pc-qty-input" type="number" min="0" step="1" value="{{qty}}" data-uuid="{{uuid}}" draggable="false" aria-label="{{localize "POKEROLE_PC.Storage.Quantity"}}">
+          <button type="button" data-action="itemStep" data-step="1" data-uuid="{{uuid}}" data-tooltip="{{localize "POKEROLE_PC.Storage.Increase"}}"><i class="fa-solid fa-plus"></i></button>
+          <button type="button" class="pc-item-delete" data-action="itemDelete" data-uuid="{{uuid}}" data-tooltip="{{localize "POKEROLE_PC.Storage.DeleteItem"}}"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        {{/if}}
+      </li>
+      {{else}}
+      <li class="pc-zone-empty">{{localize "POKEROLE_PC.Storage.BagEmpty"}}</li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p class="pc-zone-empty">{{localize "POKEROLE_PC.Storage.NoTrainer"}}</p>
+    {{/if}}
+  </aside>
+</div>
+{{/inline}}
+
+{{#*inline "partyCard"}}
+<div class="pc-mon pc-card {{#if mon.fainted}}fainted{{/if}}" draggable="true" data-actor-id="{{mon.id}}">
+  <img class="pc-sprite" src="{{mon.img}}" alt="" draggable="false">
+  <div class="pc-card-text">
+    <span class="pc-card-name">{{{mon.ballHtml}}}{{mon.name}} <span class="pc-gender {{mon.genderKey}}">{{mon.gender}}</span></span>
+    <span class="pc-card-rank">{{mon.rank}}</span>
+    <div class="pc-bar pc-hp {{mon.hp.state}}"><span style="width:{{mon.hp.pct}}%"></span></div>
+    <div class="pc-bar pc-will"><span style="width:{{mon.will.pct}}%"></span></div>
+    <span class="pc-card-hp">{{mon.hp.value}}/{{mon.hp.max}} {{localize "POKEROLE_PC.HP"}} <span class="pc-card-wp">{{mon.will.value}}/{{mon.will.max}} {{localize "POKEROLE_PC.Will"}}</span></span>
+  </div>
+</div>
+{{/inline}}
+
+<div class="pc-root">
+  {{#unless noUser}}
+  <nav class="pc-tabs">
+    <button type="button" class="pc-tab {{#if (eq tab "pokemon")}}active{{/if}}" data-action="switchTab" data-tab="pokemon">
+      <i class="fa-solid fa-paw"></i> Pokémon
+    </button>
+    <button type="button" class="pc-tab {{#if (eq tab "items")}}active{{/if}}" data-action="switchTab" data-tab="items">
+      <i class="fa-solid fa-bag-shopping"></i> {{localize "POKEROLE_PC.Storage.Tab"}}
+    </button>
+  </nav>
+  {{/unless}}
+  {{#if items}}
+  {{> itemsTab}}
+  {{else}}
+<div class="pc-shell">
+  {{#if noUser}}
+  <p class="pc-notice">{{localize "POKEROLE_PC.NoPlayers"}}</p>
+  {{else if needsSetup}}
+  <div class="pc-setup-card">
+    {{#if isGM}}
+    <label class="pc-user">
+      <span>{{localize "POKEROLE_PC.PCOf"}}</span>
+      <select class="pc-user-select">
+        {{#each players}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </label>
+    <img src="{{trainer.img}}" alt="">
+    <h2>{{localize "POKEROLE_PC.Setup.NotReadyGM" name=trainer.name}}</h2>
+    <p>{{localize "POKEROLE_PC.Setup.NotReadyGMText"}}</p>
+    <button type="button" data-action="setupFolders"><i class="fa-solid fa-folder-tree"></i> {{localize "POKEROLE_PC.Setup.Button"}}</button>
+    {{else}}
+    <img src="{{trainer.img}}" alt="">
+    <h2>{{localize "POKEROLE_PC.Setup.NotReadyPlayer"}}</h2>
+    <p>{{localize "POKEROLE_PC.Setup.NotReadyPlayerText"}}</p>
+    {{/if}}
+  </div>
+  {{else}}
+
+  <aside class="pc-side">
+    {{#if isGM}}
+    <div class="pc-user">
+      <span>{{localize "POKEROLE_PC.PCOf"}}</span>
+      <select class="pc-user-select">
+        {{#each players}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+      <button type="button" class="pc-setup-btn" data-action="setupFolders" data-tooltip="{{localize "POKEROLE_PC.Setup.Tooltip"}}">
+        <i class="fa-solid fa-folder-tree"></i>
+      </button>
+    </div>
+    {{/if}}
+
+    <div class="pc-trainer">
+      {{#if trainer.id}}
+      <img src="{{trainer.img}}" alt="" data-action="openSheet" data-actor-id="{{trainer.id}}" data-tooltip="{{localize "POKEROLE_PC.OpenTrainerSheet"}}">
+      {{else}}
+      <img src="{{trainer.img}}" alt="">
+      {{/if}}
+      <div class="pc-trainer-text">
+        <strong>{{trainer.name}}</strong>
+        <span>{{localize "POKEROLE_PC.Party" count=partyCount}}</span>
+        {{#if trainer.hp}}
+        <div class="pc-trainer-res">
+          <div class="pc-bar pc-hp {{trainer.hp.state}}"><span style="width:{{trainer.hp.pct}}%"></span></div>
+          <span>{{trainer.hp.value}}/{{trainer.hp.max}} {{localize "POKEROLE_PC.HP"}}</span>
+          <div class="pc-bar pc-will"><span style="width:{{trainer.will.pct}}%"></span></div>
+          <span>{{trainer.will.value}}/{{trainer.will.max}} {{localize "POKEROLE_PC.Will"}}</span>
+        </div>
+        {{/if}}
+      </div>
+    </div>
+
+    <ol class="pc-party">
+      {{#each party}}
+      <li class="pc-slot pc-party-slot" data-location="party" data-slot="{{slot}}">
+        {{#if mon}}{{> partyCard mon=mon}}{{/if}}
+      </li>
+      {{/each}}
+    </ol>
+
+    {{#if canHeal}}
+    <button type="button" class="pc-heal" data-action="healAll">
+      <i class="fa-solid fa-kit-medical"></i> {{localize "POKEROLE_PC.HealAll"}}
+    </button>
+    {{/if}}
+
+    {{#if empty}}
+    <p class="pc-hint">{{localize "POKEROLE_PC.EmptyHint"}}</p>
+    {{/if}}
+  </aside>
+
+  <section class="pc-main">
+    <header class="pc-box-header">
+      <button type="button" class="pc-nav" data-action="prevBox" data-tooltip="{{localize "POKEROLE_PC.PrevBox"}}">
+        <i class="fa-solid fa-caret-left"></i>
+      </button>
+      <input class="pc-box-name" type="text" value="{{activeBox.name}}" maxlength="24" aria-label="{{localize "POKEROLE_PC.BoxName"}}">
+      <button type="button" class="pc-nav" data-action="nextBox" data-tooltip="{{localize "POKEROLE_PC.NextBox"}}">
+        <i class="fa-solid fa-caret-right"></i>
+      </button>
+    </header>
+
+    <div class="pc-boxes">
+      {{#each boxes}}
+      <div class="pc-box wp-{{wallpaper}} {{#if active}}active{{/if}}" data-box="{{index}}"
+           data-name="{{name}}" data-wallpaper="{{wallpaper}}" data-count="{{count}}">
+        <div class="pc-grid">
+          {{#each slots}}
+          <div class="pc-slot pc-box-slot" data-location="box" data-box="{{../index}}" data-slot="{{slot}}">
+            {{#if mon}}
+            <div class="pc-mon pc-icon {{#if mon.fainted}}fainted{{/if}}" draggable="true"
+                 data-actor-id="{{mon.id}}" data-tooltip="{{mon.name}}">
+              <img class="pc-sprite" src="{{mon.img}}" alt="{{mon.name}}" draggable="false">
+              {{{mon.ballHtml}}}
+              {{#if mon.markSymbols}}<span class="pc-tile-marks">{{mon.markSymbols}}</span>{{/if}}
+            </div>
+            {{/if}}
+          </div>
+          {{/each}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+
+    <footer class="pc-box-footer">
+      <select class="pc-box-jump" aria-label="{{localize "POKEROLE_PC.ChooseBox"}}">
+        {{#each boxes}}
+        <option value="{{index}}" data-label="{{name}} ({{count}}/30)" {{#if active}}selected{{/if}}>{{name}} ({{count}}/30)</option>
+        {{/each}}
+      </select>
+      <span class="pc-box-count">{{activeBox.count}} / 30</span>
+      <button type="button" class="pc-sort" data-action="sortBox" data-tooltip="{{localize "POKEROLE_PC.Sort.Button"}}">
+        <i class="fa-solid fa-arrow-down-wide-short"></i>
+      </button>
+      <select class="pc-wallpaper" aria-label="{{localize "POKEROLE_PC.WallpaperLabel"}}">
+        {{#each wallpapers}}
+        <option value="{{key}}" {{#if (eq key ../activeBox.wallpaper)}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+      <label class="pc-search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input class="pc-search" type="search" value="{{search}}" placeholder="{{localize "POKEROLE_PC.SearchPlaceholder"}}">
+      </label>
+    </footer>
+
+    {{#if overflow}}
+    <p class="pc-overflow">{{localize "POKEROLE_PC.Overflow" names=overflow}}</p>
+    {{/if}}
+  </section>
+
+  <aside class="pc-info">
+    <div class="pc-info-body"></div>
+    <p class="pc-total">{{localize "POKEROLE_PC.Total" used=total capacity=capacity}}</p>
+  </aside>
+  {{/if}}
+</div>
+  {{/if}}
+</div>

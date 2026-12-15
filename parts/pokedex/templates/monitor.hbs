@@ -1,0 +1,49 @@
+<div class="pdx-monitor{{#if iconsOnly}} icons-only{{/if}}">
+  <div class="pdx-monitor-bar">
+    <button type="button" class="pdx-scan-btn" data-action="addTargets" title="{{localize 'POKEDEX.Monitor.AddTargetsTip'}}">
+      <i class="fa-solid fa-crosshairs"></i> {{localize "POKEDEX.Monitor.AddTargets"}}
+    </button>
+    <button type="button" class="pdx-icon-btn" data-action="toggleIcons" title="{{localize 'POKEDEX.Monitor.ToggleIcons'}}" aria-label="{{localize 'POKEDEX.Monitor.ToggleIcons'}}"><i class="fa-solid fa-icons"></i></button>
+    <button type="button" class="pdx-icon-btn" data-action="openPokedex" title="{{localize 'POKEDEX.Scanner.Open'}}" aria-label="{{localize 'POKEDEX.Scanner.Open'}}"><i class="fa-solid fa-book-open"></i></button>
+    {{#if hasEntries}}
+    <button type="button" class="pdx-icon-btn" data-action="clearAll" title="{{localize 'POKEDEX.Monitor.ClearAll'}}" aria-label="{{localize 'POKEDEX.Monitor.ClearAll'}}"><i class="fa-solid fa-trash"></i></button>
+    {{/if}}
+  </div>
+
+  {{#if hasEntries}}
+  <p class="pdx-monitor-count">{{countText}}</p>
+  <div class="pdx-monitor-list">
+    {{#each entries}}
+    <article class="pdx-mon{{#unless visible}} locked{{/unless}}">
+      <header class="pdx-mon-head">
+        <img class="pdx-mon-img" src="{{img}}" alt="" width="34" height="34" draggable="false">
+        <div class="pdx-mon-id">
+          <strong>{{name}}</strong>
+          <span class="pdx-dexno">#{{number}}</span>
+          {{#if visible}}
+          <span class="pdx-mon-types">
+            {{#each types}}<span class="pdx-chip" title="{{label}}"><img src="{{icon}}" alt="" width="14" height="14" draggable="false" onerror="this.remove()"><span class="pdx-chip-name">{{label}}</span></span>{{/each}}
+          </span>
+          {{/if}}
+        </div>
+        <button type="button" class="pdx-icon-btn pdx-mon-remove" data-action="remove" data-key="{{key}}" title="{{localize 'POKEDEX.Monitor.Remove'}}" aria-label="{{localize 'POKEDEX.Monitor.Remove'}}"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      {{#if visible}}
+        {{#each matchups}}
+        <div class="pdx-mrow {{id}}">
+          <span class="pdx-mrow-label" title="{{label}}">{{short}}</span>
+          <span class="pdx-chips">
+            {{#each types}}<span class="pdx-chip" title="{{label}}"><img src="{{icon}}" alt="" width="14" height="14" draggable="false" onerror="this.remove()"><span class="pdx-chip-name">{{label}}</span></span>{{/each}}
+          </span>
+        </div>
+        {{/each}}
+      {{else}}
+        <p class="pdx-hint">{{localize "POKEDEX.Monitor.LockedRow"}}</p>
+      {{/if}}
+    </article>
+    {{/each}}
+  </div>
+  {{else}}
+  <p class="pdx-hint">{{localize "POKEDEX.Monitor.Empty"}}</p>
+  {{/if}}
+</div>

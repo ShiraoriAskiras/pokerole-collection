@@ -1,0 +1,45 @@
+<div class="pkc-rules-scroll">
+  <fieldset>
+    <legend>{{localize "POKECATCH.Rules.Required"}}</legend>
+    <p class="hint">{{localize "POKECATCH.Rules.RequiredHint"}}</p>
+    <div class="pkc-rank-grid">
+      {{#each ranks}}
+      <label>{{label}}<input type="number" name="required.{{rank}}" value="{{value}}" min="0" step="1"></label>
+      {{/each}}
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>{{localize "POKECATCH.Rules.Balls"}}</legend>
+    <p class="hint">{{localize "POKECATCH.Rules.BallsHint"}}</p>
+    <table class="pkc-ball-table">
+      <thead><tr>
+        <th>{{localize "POKECATCH.Rules.Names"}}</th>
+        <th>{{localize "POKECATCH.Rules.Potency"}}</th>
+        <th>{{localize "POKECATCH.Rules.Rule"}}</th>
+        <th>{{localize "POKECATCH.Rules.Types"}}</th>
+        <th>{{localize "POKECATCH.Rules.Bonus"}}</th>
+        <th>{{localize "POKECATCH.Rules.Happiness"}}</th>
+        <th></th>
+      </tr></thead>
+      <tbody>
+        {{#each balls}}
+        <tr>
+          <td><input type="hidden" name="balls.{{index}}.id" value="{{id}}"><input type="text" name="balls.{{index}}.names" value="{{names}}"></td>
+          <td><input type="number" name="balls.{{index}}.potency" value="{{potency}}" min="0" step="1"></td>
+          <td><select name="balls.{{index}}.rule">{{#each rules}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></td>
+          <td><input type="text" name="balls.{{index}}.types" value="{{types}}" placeholder="water, bug"></td>
+          <td><input type="number" name="balls.{{index}}.bonus" value="{{bonus}}" step="1"></td>
+          <td><input type="number" name="balls.{{index}}.happiness" value="{{happiness}}" step="1"></td>
+          <td><a data-action="removeBall" data-index="{{index}}" data-tooltip="POKECATCH.Rules.Remove"><i class="fa-solid fa-trash"></i></a></td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    <button type="button" data-action="addBall"><i class="fa-solid fa-plus"></i> {{localize "POKECATCH.Rules.Add"}}</button>
+    <p class="hint">{{localize "POKECATCH.Rules.RuleHint"}}</p>
+  </fieldset>
+</div>
+<footer class="form-footer">
+  <button type="button" data-action="resetDefaults"><i class="fa-solid fa-rotate-left"></i> {{localize "POKECATCH.Rules.Reset"}}</button>
+  <button type="submit"><i class="fa-solid fa-floppy-disk"></i> {{localize "POKECATCH.Rules.Save"}}</button>
+</footer>

@@ -1,0 +1,135 @@
+<div class="ptr-machine {{#if bothReady}}is-linked{{/if}} {{#if executing}}is-executing{{/if}}">
+  {{#if none}}
+  <p class="ptr-empty">{{localize "POKEROLE_TRADE.App.NoTrade"}}</p>
+  {{else}}
+
+  {{#if pending}}
+  <div class="ptr-waiting">
+    <div class="ptr-waiting-ball" aria-hidden="true"></div>
+    <p>{{localize "POKEROLE_TRADE.App.Waiting" name=otherName}}</p>
+    <button type="button" class="ptr-btn" data-action="cancel"><i class="fa-solid fa-xmark"></i> {{localize "POKEROLE_TRADE.App.Cancel"}}</button>
+  </div>
+  {{else}}
+
+  <div class="ptr-stage">
+
+    <section class="ptr-side ptr-mine {{#if meReady}}is-ready{{/if}}">
+      <header class="ptr-plate">
+        <span class="ptr-trainer">{{myName}}</span>
+        <span class="ptr-lamp" data-tooltip="{{localize 'POKEROLE_TRADE.App.ReadyLamp'}}">
+          <i aria-hidden="true"></i>{{#if meReady}}<span>{{localize "POKEROLE_TRADE.App.ReadyBadge"}}</span>{{/if}}
+        </span>
+      </header>
+
+      <div class="ptr-screen">
+        <div class="ptr-offer">
+          {{#each myOffer}}
+          <div class="ptr-card">
+            <div class="ptr-sprite">{{#if video}}<video src="{{img}}" autoplay loop muted playsinline></video>{{else}}<img src="{{img}}" alt="">{{/if}}</div>
+            <div class="ptr-card-body">
+              <div class="ptr-card-name">{{name}} <span class="ptr-gender">{{genderIcon}}</span></div>
+              <div class="ptr-types">{{#each typeList}}<span class="ptr-type type-{{key}}">{{label}}</span>{{/each}}</div>
+            </div>
+          </div>
+          {{else}}
+          <p class="ptr-placeholder">{{localize "POKEROLE_TRADE.App.PickHint"}}</p>
+          {{/each}}
+        </div>
+        {{#if allowMoney}}
+        <label class="ptr-money">
+          <span class="ptr-money-sign">₽</span>
+          <input type="number" name="money" min="0" max="{{walletMoney}}" step="1" value="{{myMoney}}" {{#unless active}}disabled{{/unless}}>
+          <small>{{localize "POKEROLE_TRADE.App.Wallet" amount=walletMoney}}</small>
+        </label>
+        {{/if}}
+      </div>
+
+      <div class="ptr-tray">
+        <div class="ptr-tray-head">
+          <span>{{localize "POKEROLE_TRADE.App.YourPokemon"}}</span>
+          <span class="ptr-count">{{count}} / {{max}}</span>
+        </div>
+        <div class="ptr-box">
+          {{#each box}}
+          <button type="button" class="ptr-slot {{#if selected}}selected{{/if}} {{#if locked}}locked{{/if}}"
+                  data-action="togglePokemon" data-actor-id="{{id}}" data-tooltip="{{name}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}"
+                  {{#if disabled}}disabled{{/if}} {{#unless ../active}}disabled{{/unless}}>
+            {{#if video}}<video src="{{img}}" autoplay loop muted playsinline></video>{{else}}<img src="{{img}}" alt="{{name}}">{{/if}}
+            {{#if locked}}<i class="fa-solid fa-hand-fist ptr-lock"></i>{{/if}}
+          </button>
+          {{else}}
+          <p class="ptr-placeholder">{{localize "POKEROLE_TRADE.App.NoPokemon"}}</p>
+          {{/each}}
+        </div>
+      </div>
+    </section>
+
+    <div class="ptr-link" aria-hidden="true">
+      <div class="ptr-cable"><span></span><span></span><span></span></div>
+      <div class="ptr-coupler"><i class="fa-solid fa-right-left"></i></div>
+    </div>
+
+    <section class="ptr-side ptr-theirs {{#if otherReady}}is-ready{{/if}}">
+      <header class="ptr-plate">
+        <span class="ptr-trainer">{{otherName}}</span>
+        <span class="ptr-lamp" data-tooltip="{{localize 'POKEROLE_TRADE.App.ReadyLamp'}}">
+          <i aria-hidden="true"></i>{{#if otherReady}}<span>{{localize "POKEROLE_TRADE.App.ReadyBadge"}}</span>{{/if}}
+        </span>
+      </header>
+      <div class="ptr-screen">
+        <div class="ptr-offer">
+          {{#each theirOffer}}
+          <div class="ptr-card ptr-card-detail">
+            <div class="ptr-sprite">{{#if video}}<video src="{{img}}" autoplay loop muted playsinline></video>{{else}}<img src="{{img}}" alt="">{{/if}}</div>
+            <div class="ptr-card-body">
+              <div class="ptr-card-name">{{name}} <span class="ptr-gender">{{genderIcon}}</span></div>
+              {{#if species}}<div class="ptr-species">{{species}}{{#if dex}} <span class="ptr-dex">#{{dex}}</span>{{/if}}</div>{{/if}}
+              <div class="ptr-types">{{#each typeList}}<span class="ptr-type type-{{key}}">{{label}}</span>{{/each}}</div>
+              <dl class="ptr-facts">
+                {{#if rankLabel}}<dt>{{localize "POKEROLE_TRADE.App.Rank"}}</dt><dd>{{rankLabel}}</dd>{{/if}}
+                {{#if ability}}<dt>{{localize "POKEROLE_TRADE.App.Ability"}}</dt><dd>{{ability}}</dd>{{/if}}
+                {{#if heldItem}}<dt>{{localize "POKEROLE_TRADE.App.Held"}}</dt><dd>{{heldItem}}</dd>{{/if}}
+                {{#if originalTrainer}}<dt>{{localize "POKEROLE_TRADE.App.OT"}}</dt><dd>{{originalTrainer}}</dd>{{/if}}
+              </dl>
+              {{#if rankWarning}}
+              <p class="ptr-warn"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "POKEROLE_TRADE.App.RankWarning"}}</p>
+              {{/if}}
+            </div>
+          </div>
+          {{else}}
+          <p class="ptr-placeholder">{{localize "POKEROLE_TRADE.App.PartnerPicking" name=otherName}}</p>
+          {{/each}}
+        </div>
+        {{#if showTheirMoney}}
+        <div class="ptr-money ptr-money-static"><span class="ptr-money-sign">₽</span><strong>{{theirMoney}}</strong></div>
+        {{/if}}
+      </div>
+    </section>
+  </div>
+
+  <footer class="ptr-footer">
+    <p class="ptr-status">
+      {{#if executing}}<i class="fa-solid fa-spinner fa-spin"></i> {{localize "POKEROLE_TRADE.App.Executing"}}
+      {{else if meReady}}{{localize "POKEROLE_TRADE.App.WaitingPartner" name=otherName}}
+      {{else if otherReady}}<strong>{{localize "POKEROLE_TRADE.App.PartnerReady" name=otherName}}</strong>
+      {{else if bondsNote}}{{localize "POKEROLE_TRADE.App.BondsHint"}}
+      {{/if}}
+    </p>
+    <div class="ptr-buttons">
+      <button type="button" class="ptr-btn" data-action="cancel" {{#if executing}}disabled{{/if}}>
+        <i class="fa-solid fa-xmark"></i> {{localize "POKEROLE_TRADE.App.Cancel"}}
+      </button>
+      {{#if meReady}}
+      <button type="button" class="ptr-btn" data-action="unready" {{#if executing}}disabled{{/if}}>
+        <i class="fa-solid fa-rotate-left"></i> {{localize "POKEROLE_TRADE.App.Unready"}}
+      </button>
+      {{else}}
+      <button type="button" class="ptr-btn ptr-go" data-action="ready" {{#unless active}}disabled{{/unless}}>
+        <i class="fa-solid fa-check"></i> {{localize "POKEROLE_TRADE.App.Ready"}}
+      </button>
+      {{/if}}
+    </div>
+  </footer>
+  {{/if}}
+  {{/if}}
+</div>

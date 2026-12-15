@@ -1,0 +1,58 @@
+.pkc-icon-ball::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  background: url("../assets/ball.svg") center / contain no-repeat;
+  vertical-align: middle;
+}
+
+.pokerole-catch.pkc-root { display: flex; flex-direction: column; gap: 6px; }
+.pokerole-catch .pkc-head { display: flex; align-items: center; gap: 8px; font-weight: bold; }
+.pokerole-catch .pkc-head img { width: 32px; height: 32px; border: none; object-fit: contain; flex: 0 0 32px; }
+.pokerole-catch .pkc-step { border-top: 1px solid rgba(0, 0, 0, 0.15); padding-top: 4px; }
+.pokerole-catch .pkc-step h4 { margin: 0 0 4px; font-size: 0.95em; border: none; }
+.pokerole-catch .pkc-step h4 small { font-weight: normal; opacity: 0.8; }
+.pokerole-catch .pkc-dice { display: flex; flex-wrap: wrap; gap: 3px; list-style: none; margin: 0; padding: 0; }
+.pokerole-catch .pkc-dice li {
+  width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 4px;
+  background: rgba(0, 0, 0, 0.12); font-weight: bold; opacity: 0.6;
+}
+.pokerole-catch .pkc-dice li.hit { background: #c34231; color: #fff; opacity: 1; }
+.pokerole-catch .pkc-sum, .pokerole-catch .pkc-total { font-weight: bold; margin-top: 3px; }
+.pokerole-catch .pkc-notes { font-size: 0.85em; opacity: 0.85; margin-bottom: 3px; }
+.pokerole-catch .pkc-bonus { margin: 0; padding-left: 1.2em; font-size: 0.9em; }
+.pokerole-catch .pkc-wait { margin: 0; font-style: italic; }
+.pokerole-catch .pkc-buttons { display: flex; gap: 4px; }
+.pokerole-catch .pkc-buttons button { flex: 1; line-height: 1.6; font-size: 0.9em; }
+.pokerole-catch .pkc-outcome { border-radius: 5px; padding: 6px 8px; text-align: center; }
+.pokerole-catch .pkc-caught { background: rgba(60, 160, 80, 0.2); border: 1px solid rgba(60, 160, 80, 0.6); }
+.pokerole-catch .pkc-fail { background: rgba(200, 150, 40, 0.18); border: 1px solid rgba(200, 150, 40, 0.6); }
+.pokerole-catch .pkc-broken { background: rgba(195, 66, 49, 0.18); border: 1px solid rgba(195, 66, 49, 0.7); }
+.pokerole-catch .pkc-recovered { margin: 0; font-size: 0.9em; opacity: 0.8; }
+.pokerole-catch .pkc-none { opacity: 0.7; font-style: italic; }
+
+.pkc-dialog .pkc-dialog-head { display: flex; gap: 10px; align-items: center; }
+.pkc-dialog .pkc-dialog-head > div { flex: 1; }
+.pkc-dialog .pkc-ball-img { width: 56px; height: 56px; object-fit: contain; border: none; }
+.pkc-dialog fieldset { margin: 6px 0; }
+.pkc-dialog .pkc-dusk { display: flex; gap: 16px; margin-bottom: 4px; }
+.pkc-dialog .pkc-dusk[hidden] { display: none; }
+.pkc-dialog .pkc-preview { margin: 4px 0 0; text-align: right; }
+.pkc-dialog .hint { font-size: 0.85em; opacity: 0.8; margin: 4px 0 0; }
+
+.pkc-rules .window-content { display: flex; flex-direction: column; }
+.pkc-rules .pkc-rules-scroll { flex: 1; overflow-y: auto; }
+.pkc-rules .pkc-rank-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 12px; }
+.pkc-rules .pkc-rank-grid label { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.pkc-rules .pkc-rank-grid input { width: 4em; }
+.pkc-rules .pkc-ball-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+.pkc-rules .pkc-ball-table th { text-align: left; font-size: 0.85em; }
+.pkc-rules .pkc-ball-table td { padding: 2px; }
+.pkc-rules .pkc-ball-table td:nth-child(2) input,
+.pkc-rules .pkc-ball-table td:nth-child(5) input,
+.pkc-rules .pkc-ball-table td:nth-child(6) input { width: 4em; }
+.pkc-rules .pkc-ball-table td:first-child input { width: 100%; }
+.pkc-rules .hint { font-size: 0.85em; opacity: 0.8; }
+.pkc-rules .form-footer { display: flex; gap: 6px; margin-top: 6px; }
+.pkc-rules .form-footer button { flex: 1; }

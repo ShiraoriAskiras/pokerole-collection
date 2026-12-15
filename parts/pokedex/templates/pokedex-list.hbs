@@ -1,0 +1,13 @@
+<section class="pdx-list">
+  <div class="pdx-grid">
+    {{#each tiles}}
+    <button type="button" class="pdx-tile{{#if known}} known{{/if}}{{#if selected}} selected{{/if}}"
+            data-action="selectEntry" data-key="{{key}}" data-known="{{#if known}}1{{else}}0{{/if}}" data-caught="{{#if caught}}1{{else}}0{{/if}}" data-types="{{types}}" data-search="{{search}}">
+      <img src="{{img}}" alt="" loading="lazy" draggable="false">
+      {{#if caught}}<img class="pdx-ball" src="{{@root.ballIcon}}" alt="" draggable="false">{{/if}}
+      <span class="pdx-num">#{{number}}</span>
+      <span class="pdx-name">{{name}}</span>
+    </button>
+    {{/each}}
+  </div>
+</section>

@@ -1,0 +1,73 @@
+<aside class="pdx-detail">
+  {{#if detail}}
+    {{#if detail.known}}
+    <div class="pdx-detail-body">
+      <div class="pdx-portrait"><img src="{{detail.img}}" alt="{{detail.name}}" draggable="false"></div>
+      <p class="pdx-dexno">#{{detail.number}}</p>
+      <h2 class="pdx-title">{{detail.name}}{{#if detail.caught}} <img class="pdx-ball-inline" src="{{ballIcon}}" alt="{{localize 'POKEDEX.Detail.Caught'}}" title="{{localize 'POKEDEX.Detail.Caught'}}" draggable="false">{{/if}}</h2>
+      <p class="pdx-category">{{detail.category}}</p>
+
+      <div class="pdx-types">
+        {{#each detail.types}}
+        <span class="pdx-type"><img src="{{icon}}" alt="" draggable="false" onerror="this.remove()">{{label}}</span>
+        {{/each}}
+      </div>
+
+      <dl class="pdx-facts">
+        <div><dt>{{localize "POKEDEX.Detail.Height"}}</dt><dd>{{detail.height}} m</dd></div>
+        <div><dt>{{localize "POKEDEX.Detail.Weight"}}</dt><dd>{{detail.weight}} kg</dd></div>
+      </dl>
+
+      <p class="pdx-desc">{{detail.description}}</p>
+
+      {{#each detail.matchups}}
+      <div class="pdx-matchup {{id}}">
+        <h4>{{label}}</h4>
+        <div class="pdx-matchup-types">
+          {{#each types}}<img src="{{icon}}" alt="{{label}}" title="{{label}}" draggable="false" onerror="this.remove()">{{/each}}
+        </div>
+      </div>
+      {{/each}}
+
+      <div class="pdx-actions">
+        {{#if canEdit}}
+        <button type="button" class="pdx-catch{{#if detail.caughtMine}} active{{/if}}" data-action="toggleCaught">
+          <img src="{{ballIcon}}" alt="" draggable="false">
+          {{#if detail.caughtMine}}{{localize "POKEDEX.Detail.UnmarkCaught"}}{{else}}{{localize "POKEDEX.Detail.MarkCaught"}}{{/if}}
+        </button>
+        {{/if}}
+        <button type="button" class="pdx-send" data-action="sendToChat">
+          <i class="fa-solid fa-comment-dots"></i> {{localize "POKEDEX.Detail.SendChat"}}
+        </button>
+        {{#if monitorEnabled}}
+        <button type="button" class="pdx-send" data-action="addToMonitor">
+          <i class="fa-solid fa-shield-halved"></i> {{localize "POKEDEX.Monitor.AddFromDex"}}
+        </button>
+        {{/if}}
+      </div>
+
+      <p class="pdx-meta">{{detail.scanText}}{{#if detail.sourcesText}}<br>{{detail.sourcesText}}{{/if}}{{#if detail.placeText}}<br>{{detail.placeText}}{{/if}}{{#if detail.caught}}<br>{{detail.caughtText}}{{/if}}</p>
+      {{#if gmCanEdit}}
+      <button type="button" class="pdx-gm" data-action="forget"><i class="fa-solid fa-eraser"></i> {{localize "POKEDEX.GM.Forget"}}</button>
+      {{/if}}
+      {{#if gmGroupHint}}<p class="pdx-hint">{{localize "POKEDEX.View.GroupHint"}}</p>{{/if}}
+    </div>
+    {{else}}
+    <div class="pdx-detail-body pdx-unknown">
+      <div class="pdx-portrait"><img src="{{detail.img}}" alt="" draggable="false"></div>
+      <p class="pdx-dexno">#{{detail.number}}</p>
+      <h2 class="pdx-title">???</h2>
+      <p class="pdx-hint">{{localize "POKEDEX.Detail.Unknown"}}</p>
+      {{#if gmCanEdit}}
+      <button type="button" class="pdx-gm" data-action="unlock"><i class="fa-solid fa-unlock"></i> {{localize "POKEDEX.GM.Unlock"}}</button>
+      {{/if}}
+      {{#if gmGroupHint}}<p class="pdx-hint">{{localize "POKEDEX.View.GroupHint"}}</p>{{/if}}
+    </div>
+    {{/if}}
+  {{else}}
+  <div class="pdx-detail-body pdx-empty">
+    <i class="fa-solid fa-book-open"></i>
+    <p class="pdx-hint">{{localize "POKEDEX.Detail.Hint"}}</p>
+  </div>
+  {{/if}}
+</aside>

@@ -1,0 +1,75 @@
+<div class="pcm">
+  {{#if noUser}}
+  <p class="pcm-note">{{localize "POKEROLE_PC.NoPlayers"}}</p>
+  {{else}}
+
+  {{#if isGM}}
+  <select class="pcm-user" aria-label="{{localize "POKEROLE_PC.PCOf"}}">
+    {{#each players}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+  </select>
+  {{/if}}
+
+  <div class="pcm-trainer">
+    {{#if trainer.id}}
+    <img src="{{trainer.img}}" alt="" data-action="openSheet" data-actor-id="{{trainer.id}}" data-tooltip="{{localize "POKEROLE_PC.OpenTrainerSheet"}}">
+    {{else}}
+    <img src="{{trainer.img}}" alt="">
+    {{/if}}
+    <div class="pcm-text">
+      <span class="pcm-name">{{trainer.name}}</span>
+      {{#if trainer.hp}}
+      <span class="pcm-res">
+        <span class="pcm-hp {{trainer.hp.state}}">{{trainer.hp.value}}/{{trainer.hp.max}} {{localize "POKEROLE_PC.HP"}}</span>
+        <span class="pcm-will">{{trainer.will.value}}/{{trainer.will.max}} {{localize "POKEROLE_PC.Will"}}</span>
+      </span>
+      {{/if}}
+    </div>
+  </div>
+
+  {{#if needsSetup}}
+  <p class="pcm-note">{{localize "POKEROLE_PC.Monitor.NotSetUp"}}</p>
+  {{else}}
+  <ol class="pcm-party">
+    {{#each party}}
+    <li class="pcm-slot" data-slot="{{slot}}">
+      <div class="pcm-mon {{#if mon.fainted}}fainted{{/if}}" draggable="true" data-actor-id="{{mon.id}}"
+           data-action="openSheet" data-tooltip="{{mon.tooltip}}">
+        <img class="pcm-sprite" src="{{mon.img}}" alt="" draggable="false">
+        <div class="pcm-text">
+          <span class="pcm-name">{{mon.name}} <span class="pc-gender {{mon.genderKey}}">{{mon.gender}}</span></span>
+          <span class="pcm-res">
+            <span class="pcm-hp {{mon.hp.state}}">{{mon.hp.value}}/{{mon.hp.max}} {{localize "POKEROLE_PC.HP"}}</span>
+            <span class="pcm-will">{{mon.will.value}}/{{mon.will.max}} {{localize "POKEROLE_PC.Will"}}</span>
+          </span>
+        </div>
+        {{#if mon.canSummon}}
+        <button type="button" class="pcm-summon {{#if mon.onField}}out{{/if}} {{#if mon.summonLocked}}locked{{/if}}" data-action="toggleSummon" data-actor-id="{{mon.id}}"
+                {{#if mon.summonLocked}}disabled{{/if}}
+                data-tooltip="{{mon.summonTip}}">
+          <span class="pc-ball" style="--ball-top:#e3350d;--ball-bottom:#ffffff"></span>
+        </button>
+        {{/if}}
+        {{#if mon.ailments.length}}
+        <span class="pcm-ailments">
+          {{#each mon.ailments}}<span class="pcm-ailment" style="background:{{tint}}" data-tooltip="{{label}}"><img src="{{icon}}" alt=""></span>{{/each}}
+        </span>
+        {{/if}}
+      </div>
+    </li>
+    {{/each}}
+  </ol>
+  {{#if empty}}<p class="pcm-note">{{localize "POKEROLE_PC.Monitor.Empty"}}</p>{{/if}}
+  {{/if}}
+
+  <div class="pcm-footer">
+    <button type="button" class="pcm-open" data-action="openPC">
+      <i class="fa-solid fa-box-archive"></i> {{localize "POKEROLE_PC.OpenButton"}}
+    </button>
+    {{#if isGM}}
+    <button type="button" class="pcm-open pcm-overview" data-action="openOverview" data-tooltip="{{localize "POKEROLE_PC.Overview.Title"}}">
+      <i class="fa-solid fa-table-columns"></i>
+    </button>
+    {{/if}}
+  </div>
+  {{/if}}
+</div>
