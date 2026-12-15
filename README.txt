@@ -1,7 +1,9 @@
 Pokérole – Collection
-by Joberl · Foundry VTT V13–V14 · Pokérole system 0.6.8+ · English / German
+by Shiraori Askiras · Foundry VTT V13–V14 · Pokérole system 0.6.8+ · English / German
 
 PC storage, Pokédex, catching and trading Pokémon.
+
+Support my work: https://ko-fi.com/shiraori_askiras
 
 INSTALL
 Paste this manifest URL into Foundry (Add-on Modules → Install Module):
