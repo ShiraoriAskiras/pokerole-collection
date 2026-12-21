@@ -5,6 +5,7 @@ import { typeInfo } from "../types.mjs";
 import { buildMatchups } from "../matchups.mjs";
 import { exportToFile, importFromFile } from "../transfer.mjs";
 import { postEntryCard } from "../card.mjs";
+import { checkPokedex } from "../access.mjs";
 import { HOST_ID, partHandle, partSettings } from "../../../../scripts/merged/shared.mjs";
 const __settings = partSettings("pokedex");
 const __part = partHandle("pokedex");
@@ -60,6 +61,7 @@ export class PokedexApp extends HandlebarsApplicationMixin(ApplicationV2) {
   #scrollPending = false;
 
   static async open({ select } = {}) {
+    if (!checkPokedex()) return null;
     const app = (PokedexApp.instance ??= new PokedexApp());
     if (select) app.select(select);
     await app.render({ force: true });

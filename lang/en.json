@@ -300,6 +300,8 @@
   "POKEDEX.Settings.Mode.Personal": "Personal only (each player has their own)",
   "POKEDEX.Settings.Mode.Shared": "Group only (one shared Pokédex made from all players' Pokédexes)",
   "POKEDEX.Settings.Mode.Both": "Both (switch inside the window)",
+  "POKEDEX.Settings.RequireItem.Name": "Pokédex only with the item",
+  "POKEDEX.Settings.RequireItem.Hint": "Players can only open the Pokédex, scanner and monitor and scan Pokémon if their trainer carries a Pokédex item (item in the Pokédex pocket or named “Pokédex”). The GM always has access.",
   "POKEDEX.Settings.Announce.Name": "Announce new group entries in chat",
   "POKEDEX.Settings.Announce.Hint": "Posts a chat message when a scan unlocks a new entry in the group Pokédex.",
   "POKEDEX.Error.NoPack": "Pokédex: The Pokérole Pokémon compendium was not found.",
@@ -794,5 +796,6 @@
     "PlayerWarn": "{title}: the GM still has to turn off the old single modules.",
     "Migrated": "{title}: data carried over ({docs} documents, {settings} settings).",
     "Failed": "{title}: carrying over the data failed – details in the console (F12). The old data is unchanged."
-  }
+  },
+  "POKEDEX.Access.NoItem": "Your trainer has no Pokédex."
 }

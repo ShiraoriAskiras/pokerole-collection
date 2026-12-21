@@ -300,6 +300,8 @@
   "POKEDEX.Settings.Mode.Personal": "Nur persönlich (jeder Spieler hat seinen eigenen)",
   "POKEDEX.Settings.Mode.Shared": "Nur Gruppe (ein gemeinsamer Pokédex aus den Pokédexen aller Spieler)",
   "POKEDEX.Settings.Mode.Both": "Beide (Umschalter im Fenster)",
+  "POKEDEX.Settings.RequireItem.Name": "Pokédex nur mit Item",
+  "POKEDEX.Settings.RequireItem.Hint": "Spieler können Pokédex, Scanner und Monitor nur öffnen und Pokémon nur scannen, wenn ihr Trainer ein Pokédex-Item besitzt (Item in der Tasche „Pokédex“ oder mit dem Namen „Pokédex“). Der GM hat immer Zugriff.",
   "POKEDEX.Settings.Announce.Name": "Neue Gruppen-Einträge im Chat melden",
   "POKEDEX.Settings.Announce.Hint": "Postet eine Chatnachricht, wenn ein Scan einen neuen Eintrag im Gruppen-Pokédex freischaltet.",
   "POKEDEX.Error.NoPack": "Pokédex: Das Pokérole-Pokémon-Compendium wurde nicht gefunden.",
@@ -794,5 +796,6 @@
     "PlayerWarn": "{title}: Die SL muss die alten Einzelmodule noch abschalten.",
     "Migrated": "{title}: Daten übernommen ({docs} Dokumente, {settings} Einstellungen).",
     "Failed": "{title}: Die Datenübernahme ist fehlgeschlagen – Details in der Konsole (F12). Die alten Daten sind unverändert."
-  }
+  },
+  "POKEDEX.Access.NoItem": "Dein Trainer hat keinen Pokédex."
 }

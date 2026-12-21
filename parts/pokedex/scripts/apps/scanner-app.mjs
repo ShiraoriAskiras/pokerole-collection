@@ -1,6 +1,7 @@
 import { MODULE_ID } from "../constants.mjs";
 import { scan, getTargetTokens } from "../scan.mjs";
 import { PokedexApp } from "./pokedex-app.mjs";
+import { checkPokedex } from "../access.mjs";
 import { HOST_ID } from "../../../../scripts/merged/shared.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -28,6 +29,7 @@ export class ScannerApp extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   static async open() {
+    if (!checkPokedex()) return null;
     const app = (ScannerApp.instance ??= new ScannerApp());
     await app.render({ force: true });
     app.bringToFront();

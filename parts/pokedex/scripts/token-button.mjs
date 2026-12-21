@@ -1,12 +1,13 @@
 import { MODULE_ID } from "./constants.mjs";
 import { scan } from "./scan.mjs";
+import { hasPokedex } from "./access.mjs";
 import { HOST_ID, partSettings } from "../../../scripts/merged/shared.mjs";
 const __settings = partSettings("pokedex");
 
 const buttons = new Map();
 let frame = null;
 
-const enabled = () => __settings.get("tokenScanButton");
+const enabled = () => __settings.get("tokenScanButton") && hasPokedex();
 
 function toClient(point) {
   if (canvas.clientCoordinatesFromCanvas) return canvas.clientCoordinatesFromCanvas(point);

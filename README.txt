@@ -21,6 +21,8 @@ PC STORAGE
 POKÉDEX
 - Target Pokémon tokens and press "Scan" (token controls) to unlock entries.
 - Personal and/or group Pokédex, region and type filters, caught markers.
+- By default, players need a Pokédex item on their trainer to use it
+  (can be switched off in the settings).
 - Export/import progress, custom Pokémon and regions for the GM.
 
 CATCHING (rulebook p. 98–99, 122)

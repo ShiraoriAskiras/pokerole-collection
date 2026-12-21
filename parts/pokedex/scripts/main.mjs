@@ -12,6 +12,8 @@ import { PokedexApp } from "./apps/pokedex-app.mjs";
 import { ScannerApp } from "./apps/scanner-app.mjs";
 import { MonitorApp } from "./apps/monitor-app.mjs";
 import { monitorEnabled, pinEntry, addTargets } from "./monitor.mjs";
+import { hasPokedex, checkPokedex } from "./access.mjs";
+import { updateTokenButtons } from "./token-button.mjs";
 import { HOST_ID, partKeybindings, partHandle, partHandleById } from "../../../scripts/merged/shared.mjs";
 const __keys = partKeybindings("pokedex");
 const __part = partHandle("pokedex");
@@ -27,6 +29,7 @@ Hooks.once("init", () => {
     monitorPin: key => pinEntry(key),
     monitorAddTargets: () => addTargets(),
     installMacros,
+    hasPokedex,
     markCaught,
     isCaught
   };
@@ -82,6 +85,7 @@ function openMonitor() {
     ui.notifications.warn(game.i18n.localize("POKEDEX.Monitor.Disabled"));
     return null;
   }
+  if (!checkPokedex()) return null;
   return MonitorApp.open();
 }
 
@@ -93,6 +97,7 @@ Hooks.on("getSceneControlButtons", controls => {
     order: 100,
     title: "POKEDEX.Controls.Scanner",
     icon: "fa-solid fa-magnifying-glass",
+    visible: hasPokedex(),
     button: true,
     onChange: () => ScannerApp.open()
   };
@@ -101,6 +106,7 @@ Hooks.on("getSceneControlButtons", controls => {
     order: 101,
     title: "POKEDEX.Controls.Open",
     icon: "pdx-icon-pokedex",
+    visible: hasPokedex(),
     button: true,
     onChange: () => PokedexApp.open()
   };
@@ -109,7 +115,7 @@ Hooks.on("getSceneControlButtons", controls => {
     order: 102,
     title: "POKEDEX.Controls.Monitor",
     icon: "fa-solid fa-shield-halved",
-    visible: monitorEnabled(),
+    visible: monitorEnabled() && hasPokedex(),
     button: true,
     onChange: () => openMonitor()
   };
@@ -117,7 +123,30 @@ Hooks.on("getSceneControlButtons", controls => {
 
 Hooks.on("updateUser", (user, changes) => {
   if (changes.flags?.[HOST_ID]) refreshWindows();
+  if (user.isSelf && "character" in changes) refreshAccess();
 });
+
+let lastAccess = null;
+const refreshAccess = foundry.utils.debounce(() => {
+  if (!game.ready || game.user.isGM) return;
+  const now = hasPokedex();
+  if (now === lastAccess) return;
+  lastAccess = now;
+  ui.controls?.render({ reset: true });
+  updateTokenButtons();
+  if (!now) {
+    for (const app of [PokedexApp.instance, ScannerApp.instance, MonitorApp.instance]) {
+      if (app?.rendered) app.close();
+    }
+  }
+}, 100);
+
+Hooks.once("ready", () => { lastAccess = hasPokedex(); });
+Hooks.on("pokedexAccessChanged", () => { lastAccess = null; refreshAccess(); });
+for (const ev of ["createItem", "updateItem", "deleteItem"]) {
+  Hooks.on(ev, item => { if (item.parent?.documentName === "Actor") refreshAccess(); });
+}
+Hooks.on("updateActor", (actor, changes) => { if ("ownership" in changes) refreshAccess(); });
 
 const refreshScanner = foundry.utils.debounce(() => {
   if (ScannerApp.instance?.rendered) ScannerApp.instance.render();

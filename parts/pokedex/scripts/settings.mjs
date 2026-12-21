@@ -50,6 +50,16 @@ export function registerSettings() {
     onChange: refreshWindows
   });
 
+  __settings.register("requireItem", {
+    name: "POKEDEX.Settings.RequireItem.Name",
+    hint: "POKEDEX.Settings.RequireItem.Hint",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: () => Hooks.callAll("pokedexAccessChanged")
+  });
+
   __settings.register("announce", {
     name: "POKEDEX.Settings.Announce.Name",
     hint: "POKEDEX.Settings.Announce.Hint",

@@ -3,6 +3,7 @@ import * as Data from "./data.mjs";
 import { requestResolve } from "./socket.mjs";
 import { PokedexApp } from "./apps/pokedex-app.mjs";
 import { postScanCard } from "./card.mjs";
+import { checkPokedex } from "./access.mjs";
 import { HOST_ID, partSettings, partHandleById } from "../../../scripts/merged/shared.mjs";
 const __settings = partSettings("pokedex");
 
@@ -36,6 +37,7 @@ async function identifyToken(token) {
 }
 
 export async function scan(tokenList = null) {
+  if (!checkPokedex()) return [];
   const tokens = tokenList?.length ? tokenList : getTargetTokens();
   if (!tokens.length) {
     ui.notifications.warn(t("POKEDEX.Scan.NoTarget"));
