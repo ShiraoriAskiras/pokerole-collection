@@ -1,7 +1,7 @@
 import { MODULE_ID } from "./constants.mjs";
 import { registerSettings, refreshWindows } from "./settings.mjs";
 import { registerSocket } from "./socket.mjs";
-import { loadEntries, migrateLegacyKeys, findEntry, getPersonal, setPersonalCaught, currentPlace } from "./data.mjs";
+import { loadEntries, reloadEntries, isEntrySource, migrateLegacyKeys, findEntry, getPersonal, setPersonalCaught, currentPlace } from "./data.mjs";
 import { scan } from "./scan.mjs";
 import { registerCatchSuggestions } from "./catch.mjs";
 import { registerTokenButton } from "./token-button.mjs";
@@ -50,6 +50,17 @@ Hooks.once("init", () => {
     onDown: () => { PokedexApp.open(); return true; }
   });
 });
+
+const reloadFromPack = foundry.utils.debounce(() => {
+  reloadEntries()
+    .then(() => migrateLegacyKeys())
+    .then(() => refreshWindows())
+    .catch(err => console.error(`${MODULE_ID} |`, err));
+}, 300);
+
+for (const ev of ["createActor", "updateActor", "deleteActor"]) {
+  Hooks.on(ev, (actor) => { if (game.ready && isEntrySource(actor?.pack)) reloadFromPack(); });
+}
 
 Hooks.once("ready", () => {
   registerSocket();

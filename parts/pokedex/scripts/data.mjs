@@ -24,6 +24,7 @@ const INDEX_FIELDS = [
 ];
 
 let entries = null;
+const textCache = new Map();
 let loading = null;
 const byKey = new Map();
 const byName = new Map();
@@ -56,7 +57,12 @@ export function hasCustomEntries() {
 export async function reloadEntries() {
   entries = null;
   loading = null;
+  textCache.clear();
   return loadEntries();
+}
+
+export function isEntrySource(pack) {
+  return !!pack && (pack === PACK_ID || getCustomPackIds().includes(pack));
 }
 
 const isVariant = e => (/-form(?:-|$)/.test(e.imgSlug) || e.name.includes("(")) ? 1 : 0;
@@ -95,9 +101,11 @@ async function buildEntries() {
       const species = sys.species || doc.name;
       let imgSlug;
       let key;
+      let oldKey = null;
       if (custom) {
         imgSlug = slugify(doc.name) || "pokemon";
-        key = `c-${imgSlug}`;
+        key = `c-${doc._id}`;
+        oldKey = `c-${imgSlug}`;
       } else {
         imgSlug = slugify(String(doc.img ?? "").split("/").pop().replace(/\.[^.]+$/, "")) || slugify(doc.name);
         key = `${dexId}-${imgSlug}`;
@@ -110,7 +118,7 @@ async function buildEntries() {
 
       list.push({
         key,
-        legacyKey: custom ? key : `${dexId}-${slugify(doc.name)}`,
+        legacyKey: custom ? oldKey : `${dexId}-${slugify(doc.name)}`,
         imgSlug,
         custom,
         uuid: doc.uuid,
@@ -330,7 +338,6 @@ export async function migrateLegacyKeys() {
   return moved;
 }
 
-const textCache = new Map();
 
 export function getCachedTexts(entry) {
   return textCache.get(entry.key) ?? null;
