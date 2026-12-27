@@ -47,9 +47,11 @@ export function clearTokenButtons() {
 }
 
 export function updateTokenButtons() {
-  if (!canvas?.ready || !enabled()) return clearTokenButtons();
-
+  if (!canvas?.ready) return clearTokenButtons();
   const targets = Array.from(game.user.targets ?? []).slice(0, 5);
+  if (!targets.length && !buttons.size) return;
+  if (!enabled()) return clearTokenButtons();
+
   const ids = new Set(targets.map(t => t.id));
   for (const [id, el] of buttons) {
     if (!ids.has(id)) { el.remove(); buttons.delete(id); }
@@ -72,7 +74,7 @@ function schedule() {
 export function registerTokenButton() {
   Hooks.on("targetToken", schedule);
   Hooks.on("canvasPan", schedule);
-  Hooks.on("refreshToken", schedule);
+  Hooks.on("refreshToken", (token) => { if (buttons.has(token.id) || game.user.targets?.has(token)) schedule(); });
   Hooks.on("canvasReady", schedule);
   Hooks.on("canvasTearDown", clearTokenButtons);
   schedule();

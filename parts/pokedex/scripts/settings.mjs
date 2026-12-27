@@ -1,3 +1,4 @@
+import { invalidateAccess } from "./access.mjs";
 import { MODULE_ID } from "./constants.mjs";
 import { PokedexApp } from "./apps/pokedex-app.mjs";
 import { ScannerApp } from "./apps/scanner-app.mjs";
@@ -57,7 +58,7 @@ export function registerSettings() {
     config: true,
     type: Boolean,
     default: true,
-    onChange: () => Hooks.callAll("pokedexAccessChanged")
+    onChange: () => { invalidateAccess(); Hooks.callAll("pokedexAccessChanged"); }
   });
 
   __settings.register("announce", {

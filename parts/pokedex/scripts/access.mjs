@@ -24,11 +24,25 @@ export function requireItem() {
   try { return !!__settings.get("requireItem"); } catch (err) { return false; }
 }
 
+let cached = null;
+
+export function invalidateAccess() {
+  cached = null;
+}
+
 export function hasPokedex(user = game.user) {
   if (!user) return false;
   if (user.isGM || !requireItem()) return true;
-  for (const a of actorsOf(user)) if (a.items?.some(isPokedexItem)) return true;
-  return false;
+  const self = user === game.user;
+  if (self && cached !== null) return cached;
+  let ok = false;
+  for (const a of actorsOf(user)) if (a.items?.some(isPokedexItem)) { ok = true; break; }
+  if (self) cached = ok;
+  return ok;
+}
+
+for (const ev of ["createItem", "updateItem", "deleteItem", "createActor", "updateActor", "deleteActor", "updateUser"]) {
+  Hooks.on(ev, () => { cached = null; });
 }
 
 export function checkPokedex(user = game.user) {
